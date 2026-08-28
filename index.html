@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пять агентов на ваши пять задач · Коммерческое предложение · ИИ-ВИЗАЦИЯ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#21AA4D;
+    --green-dark:#1a8a3e;
+    --green-soft:#e8f5ec;
+    --green-line:#bfe3cb;
+    --dark:#2a2b2a;
+    --dark-2:#333433;
+    --dark-3:#3e3f3e;
+    --text:#1f1f1f;
+    --muted:#5c5f5c;
+    --bg:#f3f3f2;
+    --card:#ffffff;
+    --line:#e6e7e6;
+    --red:#c0392b;
+    --red-soft:#fde8ea;
+    --amber-soft:#fdf1d9;
+    --amber:#8a5a00;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+  section{padding:88px 0}
+  section.alt{background:#eeeeed}
+  h1,h2,h3,.oswald{font-family:Oswald,Inter,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;margin:0}
+  h1{font-size:clamp(52px,8vw,96px);font-weight:700;letter-spacing:.02em}
+  h2{font-size:clamp(40px,5.5vw,64px);font-weight:700;letter-spacing:.03em}
+  h3{font-size:24px;font-weight:600;letter-spacing:.02em}
+  b,strong{font-weight:700;color:var(--text)}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+  .lead{font-size:18px;color:var(--muted);max-width:760px;margin:22px 0 0}
+  .lead b{color:var(--text)}
+  .dark-note{background:var(--dark);color:#fff;border-radius:14px;padding:20px 24px;font-size:15px;line-height:1.6}
+  .dark-note b{color:#fff}
+  .grid{display:grid;gap:22px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border-radius:18px;padding:32px;border:1px solid var(--line)}
+  .num{font-family:Oswald,sans-serif;color:var(--green);font-weight:700}
+  .chip{display:inline-block;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;background:#ececeb;color:#444;white-space:nowrap}
+  .chip.green{background:var(--green-soft);color:var(--green-dark)}
+  .chip.red{background:var(--red-soft);color:var(--red)}
+  .chip.amber{background:var(--amber-soft);color:var(--amber)}
+  .chip.outline{background:#fff;border:1px solid var(--green);color:var(--green)}
+  @media(max-width:900px){.g3,.g2{grid-template-columns:1fr}section{padding:60px 0}.wrap{padding:0 18px}}
+
+  /* header */
+  .topbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:44px}
+  .topbar .chip{background:#fff;border:1px solid var(--line);color:#444;padding:8px 16px}
+  .hero h1 .g{color:var(--green)}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;margin-top:56px}
+  .stats div{padding:26px 16px;text-align:center;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats .v{font-family:Oswald,sans-serif;font-size:40px;font-weight:600;color:var(--green);line-height:1}
+  .stats .l{font-size:12.5px;color:var(--muted);margin-top:8px}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.stats div{border-bottom:1px solid var(--line)}}
+
+  /* task cards */
+  .task .icon{font-size:30px;margin-bottom:26px}
+  .task h4{margin:0 0 14px;font-size:19px;font-weight:700;line-height:1.3}
+  .task h4 .num{font-size:22px;margin-right:6px}
+  .task p{margin:0;color:var(--muted);font-size:15px}
+  .task .out{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--green-dark);font-weight:600;font-size:14px}
+  .task.soft{background:var(--green-soft);border-color:var(--green-line)}
+
+  /* dark panel */
+  .panel{background:radial-gradient(ellipse at top right,#2e4a37 0%,var(--dark) 45%);color:#fff;border-radius:22px;padding:56px 40px}
+  .panel h3{text-align:center;font-size:32px}
+  .panel .sub{text-align:center;color:#bcbfbc;margin:10px 0 40px;font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px}
+  .step .k{font-family:Oswald,sans-serif;color:var(--green);letter-spacing:.14em;font-size:13px;font-weight:600}
+  .step .t{font-weight:700;margin:12px 0 8px;font-size:15px}
+  .step p{margin:0;color:#c9ccc9;font-size:13.5px;line-height:1.5}
+  .pros{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .pro{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:26px 28px}
+  .pro h5{margin:0 0 16px;font-size:18px;font-weight:700}
+  .pro h5::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:12px;vertical-align:middle}
+  .pro ul{margin:0;padding:0;list-style:none}
+  .pro li{position:relative;padding-left:16px;margin:0 0 12px;font-size:14.5px;color:#d5d8d5;line-height:1.55}
+  .pro li::before{content:"·";position:absolute;left:0;color:var(--green);font-weight:700}
+  .pro li b{color:#fff}
+  @media(max-width:900px){.steps,.pros{grid-template-columns:1fr}.panel{padding:36px 22px}}
+
+  /* table */
+  .tbl{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-top:48px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{background:var(--dark);color:#fff;text-align:left;padding:18px 20px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+  td{padding:20px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+  td:first-child{font-weight:600;color:var(--text);background:#fafafa;width:24%}
+  tr:last-child td{border-bottom:0}
+  .ok{color:var(--green-dark);font-weight:700}.bad{color:var(--red);font-weight:700}
+  td b{color:var(--text)}
+  @media(max-width:900px){table,thead,tbody,tr,th,td{display:block}th{padding:12px 16px}td:first-child{width:auto;border-bottom:0;padding-bottom:6px}}
+
+  /* numbers */
+  .bignum .v{font-family:Oswald,sans-serif;font-size:56px;color:var(--green);font-weight:600;line-height:1}
+  .bignum p{margin:14px 0 0;color:var(--muted);font-size:15px}
+  .bignum p b{color:var(--text)}
+
+  /* agent cards */
+  .agent{background:#fff;border-radius:22px;padding:40px 44px;margin-top:28px;border:1px solid var(--line)}
+  .agent.dashed{border:1.5px dashed var(--green)}
+  .agent .head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+  .agent .head h3{display:flex;align-items:center;gap:14px;font-size:26px}
+  .agent .head h3 .num{font-size:40px;line-height:1}
+  .agent .head .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .agent .intro{margin:0 0 26px;color:var(--muted)}
+  .agent .sub{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700;margin:26px 0 14px}
+  .hw{list-style:none;margin:0;padding:0}
+  .hw li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:15.5px}
+  .hw li:last-child{border-bottom:0}
+  .hw li span{flex:0 0 24px;height:24px;border-radius:50%;background:var(--green-soft);color:var(--green-dark);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .agent .after{color:var(--muted);margin:18px 0 0}
+  .agent .dark-note{margin-top:22px}
+  .tags{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 4px}
+  .tags span{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:13.5px;background:#fff}
+  .tags span::before{content:"✓ ";color:var(--green-dark)}
+  @media(max-width:900px){.agent{padding:26px 20px}}
+
+  /* not promise */
+  .no .chip{margin-bottom:18px}
+  .no h4{margin:0 0 12px;font-size:19px}
+  .no p{margin:0;color:var(--muted);font-size:15px}
+
+  /* plan */
+  .phase{border-radius:18px;padding:32px 36px;margin-top:22px;background:var(--green-soft);border:1px solid var(--green-line)}
+  .phase .eyebrow{margin-bottom:12px}
+  .phase p{margin:12px 0 0;color:var(--muted)}
+  .phase.dashed{background:#fff;border:1.5px dashed var(--green)}
+  .stage{background:#fff;border-radius:18px;padding:28px 36px;margin-top:22px;border:1px solid var(--line)}
+  .stage .row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+  .stage .row .t{font-size:19px;font-weight:700}
+  .stage .row .t .num{font-size:24px;margin-right:10px;letter-spacing:.02em}
+  .stage .row .d{font-size:13px;color:var(--muted)}
+  .stage p{margin:10px 0 0;color:var(--muted)}
+  @media(max-width:900px){.stage,.phase{padding:22px 20px}}
+
+  /* own */
+  .own .icon{font-size:30px;margin-bottom:22px}
+  .own h4{margin:0 0 12px;font-size:19px}
+  .own p{margin:0;color:var(--muted);font-size:15px}
+
+  /* team */
+  .team h4{margin:0 0 14px;font-size:19px}
+  .team p{margin:0;color:var(--muted);font-size:15px}
+
+  /* price */
+  .price{background:var(--dark);color:#fff;border-radius:22px;padding:56px 44px;margin-top:48px}
+  .price .kicker{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#9da09d;font-weight:600;margin-bottom:14px}
+  .price h3{font-size:24px;margin:0 0 6px}
+  .price .group{margin-top:40px}
+  .price .mod{display:flex;justify-content:space-between;gap:24px;padding:22px 0;border-top:1px solid rgba(255,255,255,.12)}
+  .price .mod .n{font-weight:700;font-size:16px}
+  .price .mod .n .tag{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.12em;color:var(--green);text-transform:uppercase;margin-left:8px;font-weight:500}
+  .price .mod .n .star{color:var(--green)}
+  .price .mod .desc{color:#b6b9b6;font-size:13.5px;margin-top:6px;line-height:1.5}
+  .price .mod .p{font-family:Oswald,sans-serif;font-size:22px;color:var(--green);font-weight:600;white-space:nowrap}
+  .price .total{display:flex;justify-content:space-between;padding:22px 0;border-top:1px solid rgba(255,255,255,.12);font-weight:700}
+  .price .total .p{font-family:Oswald,sans-serif;font-size:26px;color:var(--green);font-weight:600}
+  .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+  .pack{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:26px}
+  .pack.hl{border-color:var(--green);background:rgba(33,170,77,.08)}
+  .pack h5{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:19px;margin:0 0 12px;letter-spacing:.03em}
+  .pack p{margin:0;color:#c9ccc9;font-size:14px;line-height:1.5}
+  .pack p b{color:#fff}
+  .pack .v{font-family:Oswald,sans-serif;font-size:36px;color:var(--green);font-weight:600;margin-top:22px}
+  .pack .s{font-size:12.5px;color:#9da09d;margin-top:4px}
+  .cond{list-style:none;margin:36px 0 0;padding:0}
+  .cond li{position:relative;padding-left:18px;margin:0 0 10px;font-size:14px;color:#c9ccc9;line-height:1.55}
+  .cond li::before{content:"+";position:absolute;left:0;color:#9da09d}
+  .cond li b{color:#fff}
+  .pay{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .pay span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:12px 22px;font-size:14px}
+  .pay span b{color:var(--green)}
+  .pay-note{color:#c9ccc9;font-size:14px;margin-top:20px;max-width:900px}
+  .pay-note b{color:#fff}
+  .cta{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:22px 52px;border-radius:999px;margin-top:40px;box-shadow:0 0 60px rgba(33,170,77,.35)}
+  .cta:hover{background:var(--green-dark)}
+  @media(max-width:900px){.price{padding:34px 22px}.packs{grid-template-columns:1fr}.price .mod{flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="chip outline">🟩 ИИ-ВИЗАЦИЯ</span>
+      <span class="chip">Флиппинг домов</span>
+      <span class="chip">Авито · Битрикс24 · ЕГРН</span>
+      <span class="chip">по итогам созвона 27.08</span>
+    </div>
+    <div class="eyebrow">Коммерческое предложение</div>
+    <h1>Пять агентов<br>на ваши<br><span class="g">пять задач</span></h1>
+    <p class="lead">Вы разобрали бизнес-процесс и отдали нам сложную половину: поиск недостроев по цене участка, анализ конкурентов, переписку с собственниками, нарезку рилсов и лид-менеджера на продажах. Ниже по каждому агенту: <b>что он делает по шагам, откуда берёт данные, где границы и сколько стоит.</b> Модули независимы, берёте любой набор.</p>
+    <div class="stats">
+      <div><div class="v">5</div><div class="l">агентов из вашего списка</div></div>
+      <div><div class="v">6</div><div class="l">площадок в одной ленте</div></div>
+      <div><div class="v">0</div><div class="l">риска для вашего аккаунта Авито</div></div>
+      <div><div class="v">1 час</div><div class="l">от публикации до вашей таблицы</div></div>
+      <div><div class="v">24/7</div><div class="l">ответ покупателю</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">01 · Что вы попросили</div>
+    <h2>Пять задач<br>с вашего созвона</h2>
+    <p class="lead">Мы записали их вашими словами, чтобы не оказалось, что мы поняли задачу иначе. <b>Если где-то смысл искажён, скажите до старта, а не на приёмке.</b></p>
+    <div class="grid g3" style="margin-top:56px">
+      <div class="card task">
+        <div class="icon">🔎</div>
+        <h4><span class="num">01</span>Поиск объектов</h4>
+        <p>Найти недострои, которые продаются примерно по цене земли. Стоимость участка прикинуть по цене сотки у соседей. Для каждого найденного — за сколько уходят готовые дома рядом, со ссылками.</p>
+        <div class="out">Выход: таблица, экономику считает Артём</div>
+      </div>
+      <div class="card task">
+        <div class="icon">📊</div>
+        <h4><span class="num">02</span>Онлайн-анализ конкурентов</h4>
+        <p>После аванса по объекту — посмотреть, за сколько продают похожие дома в этой локации, по вашим критериям, и свести в таблицу. Чтобы понимать, с какой ценой выходить в продажу.</p>
+        <div class="out">Офлайн-выезд остаётся за людьми</div>
+      </div>
+      <div class="card task">
+        <div class="icon">💬</div>
+        <h4><span class="num">03</span>Переписка с собственниками</h4>
+        <p>Задать список вопросов для фильтрации: кадастровый номер, регистрация, приватизация, пересечения с сетями. Ответы — сразу в карточку Битрикс24, в поля и чек-листы. Со звёздочкой — проверка по ЕГРН.</p>
+        <div class="out">Вопросы вы присылаете, настраиваем вместе</div>
+      </div>
+      <div class="card task">
+        <div class="icon">🎬</div>
+        <h4><span class="num">04</span>Рилсы</h4>
+        <p>Артём снимает видеообзоры с объектов для инвесторов. Материал есть, его нужно нарезать в короткие ролики: озвучка, текст, субтитры.</p>
+        <div class="out">Материал ваш, монтаж наш</div>
+      </div>
+      <div class="card task">
+        <div class="icon">🤝</div>
+        <h4><span class="num">05</span>Лид-менеджер по продажам</h4>
+        <p>Заявки с Авито падают в Битрикс. Агент квалифицирует по скрипту, отвечает на вопросы по дому, отправляет презентацию, назначает созвон и осмотр, двигает по воронке, заполняет поля.</p>
+        <div class="out">Кто ответил первым, к тому и поехали</div>
+      </div>
+      <div class="card task soft">
+        <div class="icon">🧭</div>
+        <h4>Отдельный вопрос: Авито</h4>
+        <p>Вы попросили посчитать два варианта — с подключением к вашему аккаунту и без, с плюсами, минусами и риском бана. <b>Ответ в разделе 03, и он лучше, чем вы ожидаете.</b></p>
+        <div class="out">Ваш аккаунт мы под удар не ставим</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">02 · Главное решение</div>
+    <h2>Агент не ходит<br>по Авито</h2>
+    <p class="lead">На созвоне поиск описывался так, как его делает человек: открыть карту, потыкать соседние участки, прикинуть цену сотки. Мы проверили, как это автоматизировать, и нашли путь, где <b>ваш аккаунт вообще не участвует в сборе данных.</b></p>
+
+    <div class="panel" style="margin-top:56px">
+      <h3>Объявления берём готовой лентой</h3>
+      <p class="sub">Данные покупаются у поставщика, который уже собирает шесть площадок. Авито мы не обходим</p>
+      <div class="steps">
+        <div class="step"><div class="k">ШАГ 1</div><div class="t">Лента объявлений</div><p>свежие объекты по вашему региону и фильтрам приходят по API</p></div>
+        <div class="step"><div class="k">ШАГ 2</div><div class="t">Склейка дублей</div><p>один дом на трёх площадках сводится в одну запись</p></div>
+        <div class="step"><div class="k">ШАГ 3</div><div class="t">Цена сотки</div><p>по координатам берутся участки-соседи, считается медиана</p></div>
+        <div class="step"><div class="k">ШАГ 4</div><div class="t">Фильтр по формуле</div><p>цена объявления сравнивается с оценкой земли плюс торг</p></div>
+        <div class="step"><div class="k">ШАГ 5</div><div class="t">Аналоги и таблица</div><p>готовые дома рядом, ссылки, ориентир цены продажи</p></div>
+      </div>
+      <div class="pros">
+        <div class="pro">
+          <h5>Что это даёт</h5>
+          <ul>
+            <li><b>Риск бана снимается полностью</b> — не потому что мы аккуратные, а потому что мы туда не ходим</li>
+            <li>Площадок становится <b>шесть вместо одной</b>: Авито, Циан, Яндекс Недвижимость и ещё три</li>
+            <li>Координаты приходят вместе с объявлением, поэтому цена сотки считается <b>по радиусу на карте</b>, а не на глаз</li>
+            <li>С Авито поставщик собирает <b>только частников</b> — агентства в ленту не попадают, а вам нужны как раз частники</li>
+          </ul>
+        </div>
+        <div class="pro">
+          <h5>Ваша логика сохраняется</h5>
+          <ul>
+            <li>Считаем ровно так, как вы описали: <b>цена сотки × площадь участка</b> = оценка земли</li>
+            <li>Дальше сравниваем с ценой объявления с учётом торга, который вы закладываете</li>
+            <li>Дом за 20 млн на земле за 10 млн отсеивается сам, вы его не видите</li>
+            <li>Меняется только источник данных. <b>Метод оценки — ваш</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="dark-note" style="margin-top:22px"><b>Почему нельзя иначе.</b> У Авито <b>нет публичного API поиска по чужим объявлениям</b> — официальный доступ работает только со своими объявлениями и мессенджером. А пользовательское соглашение прямо запрещает автоматический доступ и извлечение материалов программными средствами. Так что вариант «наш агент листает Авито вместо человека» закрыт с двух сторон сразу: технически он детектируется, юридически он запрещён.</div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">03 · Ваш вопрос про Авито</div>
+    <h2>Два варианта,<br>как вы просили</h2>
+    <p class="lead">Вы попросили посчитать оба пути и честно назвать риски, потому что не хотите заплатить за агента и получить блокировку. Разложили по пунктам.</p>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th>Вариант А · Официальный</th><th>Вариант Б · «От лица физика»</th></tr></thead>
+        <tbody>
+          <tr><td>Как устроено</td><td>Ваш бизнес-аккаунт, подтверждённый профиль, тариф с открытым доступом к мессенджеру. Всё по документации площадки</td><td>Отдельный аккаунт и программа, которая изображает живого пользователя: открывает страницы, листает, пишет</td></tr>
+          <tr><td>Что можно</td><td>Отвечать на входящие, вести уже открытые чаты, работать со своими объявлениями</td><td>Формально что угодно, включая поиск и первое сообщение незнакомому</td></tr>
+          <tr><td>Чего нельзя</td><td>Искать по чужим объявлениям, писать первым незнакомому человеку</td><td>—</td></tr>
+          <tr><td>Риск для аккаунта</td><td><span class="ok">Нет.</span> Так площадка и задумала работу внешних систем</td><td><span class="bad">Высокий.</span> Определяется по поведению, свежести аккаунта, скорости действий. Вопрос не «забанят ли», а «когда»</td></tr>
+          <tr><td>Устойчивость</td><td>Стабильно, изменения версионируются и анонсируются</td><td>Ломается при каждом обновлении интерфейса. Нужно постоянное обслуживание, это отдельные деньги каждый месяц</td></tr>
+          <tr><td>Юридически</td><td>Соответствует пользовательскому соглашению</td><td>Прямо противоречит ему</td></tr>
+          <tr><td>Наш вердикт</td><td><b>Используем.</b> Здесь работает лид-менеджер и переписка с собственниками</td><td><b>Не берёмся.</b> И не советуем брать ни у кого</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dark-note" style="margin-top:22px"><b>Главное, что тут стоит понять.</b> Вариант Б обсуждался как способ решить задачу поиска объектов. Но поиск мы закрываем покупной лентой, и потребность в варианте Б исчезает сама. То есть выбор не между «безопасно, но слабо» и «рискованно, но мощно». <b>Вся задача решается внутри безопасного контура.</b> И отдельно: под вариант Б никогда не подставляется основной аккаунт компании — потерять его значит потерять канал продаж.</div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">04 · Честные цифры</div>
+    <h2>Чего ждать<br>от ленты данных</h2>
+    <p class="lead">Дальше цифры, которые обычно не пишут в коммерческих предложениях. Мы пишем, потому что вы всё равно увидите их на второй неделе работы, и лучше пусть это будет ожидаемо.</p>
+    <div class="grid g3" style="margin-top:56px">
+      <div class="card bignum"><div class="v">~30%</div><p><b>пропусков в ленте.</b> Сплошной сбор с площадок технически невозможен ни у одного поставщика. Это реальность рынка данных, а не дефект конкретного сервиса</p></div>
+      <div class="card bignum"><div class="v">6</div><p><b>площадок вместо одной.</b> Один и тот же дом часто висит сразу на нескольких. Пропуск в одном источнике закрывается другим — поэтому берём ленту целиком</p></div>
+      <div class="card bignum"><div class="v">2 нед.</div><p><b>дискавери до разработки.</b> Реальное покрытие вашего региона меряем на живых данных <b>до того, как начнём строить агентов</b>. Вслепую процент не обещаем</p></div>
+    </div>
+    <div class="dark-note" style="margin-top:22px"><b>Что это значит на практике.</b> Агент не заменяет ручной поиск на сто процентов. Он даёт поток кандидатов там, где человек физически не успевает смотреть. Сравнивать надо не «100% против 70%», а <b>«70% рынка автоматом против той доли, которую сотрудник реально успевает просмотреть глазами»</b>. Плюс есть страховка: если вы наткнулись на объект руками, а в ленте его нет — ссылку можно отправить на дозагрузку, и объект появится в базе.</div>
+    <div class="dark-note" style="margin-top:14px"><b>Чего в ленте нет вообще.</b> Кадастрового номера — поставщик его не отдаёт и не планирует. Года постройки и материала стен по большинству источников. Телефоны с Авито почти не приходят, а те, что приходят — подменные. Поэтому связь с собственником только перепиской на площадке, а кадастр вытаскивает агент 03 в разговоре либо проверка ЕГРН.</div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">05 · Агенты по одному</div>
+    <h2>Что делает каждый</h2>
+    <p class="lead">По каждому агенту — пошаговый разбор, что он делает, что вы получаете на выходе и где проходит граница ответственности.</p>
+
+    <!-- 01 -->
+    <div class="agent" style="margin-top:48px">
+      <div class="head">
+        <h3><span class="num">01</span>Радар объектов</h3>
+        <div class="chips"><span class="chip red">Сложность высокая</span><span class="chip">Зависит от внешних данных</span><span class="chip">После дискавери</span></div>
+      </div>
+      <p class="intro">Главный агент системы и самый тяжёлый. Заменяет ручной перебор объявлений и отдаёт готовый короткий список. <b>Обе задачи, которые вы описали, делает он.</b></p>
+      <div class="sub">Как работает</div>
+      <ul class="hw">
+        <li><span>1</span><div>Раз в час забирает свежие объявления по вашим фильтрам: <b>регион и радиус, цена до, площадь от, тип объекта</b></div></li>
+        <li><span>2</span><div>Склеивает дубли между площадками, отсекает уже виденное</div></li>
+        <li><span>3</span><div>По координатам объекта находит участки-соседи в радиусе и считает <b>медианную цену сотки</b>. Умножает на площадь участка — получается оценка земли</div></li>
+        <li><span>4</span><div>Сравнивает оценку земли с ценой объявления с учётом торга. <b>Если укладывается в формулу — объект проходит</b></div></li>
+        <li><span>5</span><div>Нейросеть читает описание и фотографии: стадия готовности, коммуникации, признаки недостроя, адекватность цены площади</div></li>
+        <li><span>6</span><div>По прошедшим объектам подтягивает <b>готовые дома-аналоги рядом со ссылками</b> и ориентир цены продажи — это ваша вторая задача</div></li>
+      </ul>
+      <div class="sub">Что вы видите</div>
+      <p class="after" style="margin-top:0">Google-таблица «Объекты в работе»: цена входа, оценка земли, оценка достройки, ориентир цены продажи, ссылки на аналоги, ссылка на объявление, уровень достоверности оценки. Утром в Telegram короткая сводка: <b>«за сутки 34 новых объекта, 5 прошли фильтр, 2 с маржой выше целевой»</b>. Экономику по короткому списку дальше считает Артём, как и сейчас.</p>
+      <div class="tags"><span>шесть площадок в одной ленте</span><span>склейка дублей</span><span>цена сотки по соседям</span><span>чтение описаний и фото</span><span>аналоги готовых домов со ссылками</span><span>таблица и утренняя сводка</span></div>
+      <div class="dark-note"><b>Где честная граница.</b> Медиана по соседям — это скоринг для отсева, а не заключение оценщика. В плотном пригороде соседних участков десятки и оценка устойчивая; в разреженной локации их может быть три, и тогда цифра — шум. Такие объекты система <b>помечает как «низкая достоверность»</b>, а не делает вид, что посчитала. Финальное решение всё равно за человеком.</div>
+    </div>
+
+    <!-- 02 -->
+    <div class="agent">
+      <div class="head">
+        <h3><span class="num">02</span>Анализ конкурентов онлайн</h3>
+        <div class="chips"><span class="chip green">Сложность низкая</span><span class="chip">Только вместе с агентом 01</span></div>
+      </div>
+      <p class="intro">Тот, которого не было в списке и который добавился на созвоне. Запускается по конкретному объекту <b>после авансирования</b>, когда подключается команда флиппинга и нужно понять, с какой ценой выходить в продажу.</p>
+      <div class="sub">Как работает</div>
+      <ul class="hw">
+        <li><span>1</span><div>Берёт объект, по которому внесён аванс, и его локацию</div></li>
+        <li><span>2</span><div>Собирает похожие дома по вашим критериям: радиус, площадь дома, площадь участка, стадия готовности, диапазон цены</div></li>
+        <li><span>3</span><div>Сводит в таблицу: <b>цена, характеристики, срок экспозиции, ссылка на объявление</b></div></li>
+        <li><span>4</span><div>Отмечает, что за время наблюдения ушло с продажи, а что висит месяцами — это и есть сигнал по реальной цене рынка</div></li>
+      </ul>
+      <div class="dark-note"><b>Почему это дёшево.</b> Это фактически второй режим движка агента 01: другой триггер, другой фильтр, другой формат выдачи. Отдельно от радара делать его нерационально — пришлось бы строить весь сбор данных заново. <b>Вместе с радаром он даётся малой кровью.</b> Офлайн-выезд к десяти конкурентам остаётся за людьми, как вы и сказали.</div>
+    </div>
+
+    <!-- 03 -->
+    <div class="agent">
+      <div class="head">
+        <h3><span class="num">03</span>Переписка с собственниками</h3>
+        <div class="chips"><span class="chip amber">Сложность средняя</span><span class="chip amber">Есть ограничение площадки</span></div>
+      </div>
+      <p class="intro">Собирает по отобранному объекту то, чего нет ни в объявлении, ни в реестрах: кадастровый номер, зарегистрирован ли дом, приватизация, пересечения с инженерными сетями, реальная готовность, срочность продажи, готовность к торгу. Список вопросов вы присылаете, настраиваем вместе.</p>
+      <div class="sub">Как работает</div>
+      <ul class="hw">
+        <li><span>1</span><div>Система готовит список объектов и текст первого сообщения под каждый</div></li>
+        <li><span>2</span><div><b>Первое сообщение отправляет ваш оператор</b> — десять-двадцать в день, обычным человеческим темпом</div></li>
+        <li><span>3</span><div>Дальше диалог ведёт агент: переписка уже открыта, отвечать в ней площадка разрешает</div></li>
+        <li><span>4</span><div>Ответы раскладываются <b>в поля и чек-листы карточки Битрикс24</b> — как вы просили, а не просто в таблицу</div></li>
+        <li><span>5</span><div>Всё, что похоже на торг или договорённость о встрече, <b>передаётся человеку</b> с уведомлением в Telegram</div></li>
+      </ul>
+      <div class="dark-note"><b>Почему первое сообщение шлёт человек.</b> Авито не позволяет написать первым незнакомому пользователю через официальный доступ. Обход, когда программа притворяется живым человеком, вычисляется по поведению и заканчивается баном — мы за это не беремся ни в каком виде. Но отправить двадцать первых сообщений в день руками — это минут пятнадцать работы, а весь остальной диалог, который и съедает время, ведёт агент.</div>
+    </div>
+
+    <!-- 03* -->
+    <div class="agent dashed">
+      <div class="head">
+        <h3><span class="num">03★</span>Проверка ЕГРН</h3>
+        <div class="chips"><span class="chip amber">Опция со звёздочкой</span><span class="chip red">Меряется на дискавери</span></div>
+      </div>
+      <p class="intro">Вы обозначили это как звёздочку к агенту 03, и это правильная приоритезация. Но написать надо честно, потому что это самое хрупкое место всей системы.</p>
+      <div class="sub" style="margin-top:0">Что реально можно</div>
+      <p class="after" style="margin-top:0">Адрес из объявления уходит в реестр, оттуда возвращается статус: есть ли на участке зарегистрированное строение и в каком оно статусе. Объект с незарегистрированным домом или со статусом «незавершённое строительство» проходит дальше, зарегистрированный жилой дом отсеивается.</p>
+      <div class="sub">Что надо знать до старта</div>
+      <ul class="hw">
+        <li><span>1</span><div>Бесплатного массового доступа «адрес → статус регистрации» <b>не существует</b>. Запросы платные и поштучные — это ваш операционный расход, зависящий от объёма</div></li>
+        <li><span>2</span><div>Адрес в объявлении почти всегда приблизительный — до улицы или до посёлка. Часть объектов даст <b>неоднозначное сопоставление</b> и уйдёт в ручную проверку</div></li>
+        <li><span>3</span><div>Какая именно доля по вашему региону — заранее не знает никто. <b>Меряем на дискавери и называем цифру по факту, до начала разработки</b></div></li>
+      </ul>
+      <div class="dark-note">Мы могли бы написать «проверка ЕГРН автоматически, спрашивать собственника больше не нужно» и это хорошо продавало бы. Но на приёмке вы бы увидели долю ручных проверок и справедливо задали вопрос. <b>Поэтому сопоставление адресов проверяется на дискавери, до того как вы заплатите за этот модуль.</b> Если доля автоматических попаданий окажется низкой — мы честно скажем, что модуль не стоит своих денег.</div>
+    </div>
+
+    <!-- 04 -->
+    <div class="agent">
+      <div class="head">
+        <h3><span class="num">04</span>Рилсы из видеообзоров</h3>
+        <div class="chips"><span class="chip amber">Сложность средняя</span><span class="chip">Независим от остальных</span></div>
+      </div>
+      <p class="intro">Артём снимает обзоры на объектах, материал копится. Агент превращает его в короткие ролики для соцсетей и для инвесторов.</p>
+      <div class="sub">Как работает</div>
+      <ul class="hw">
+        <li><span>1</span><div>Артём скидывает исходник в отдельную папку или в Telegram-бота</div></li>
+        <li><span>2</span><div>Система расшифровывает речь, находит смысловые куски и <b>предлагает нарезку</b> под вертикальный формат</div></li>
+        <li><span>3</span><div>Добавляет субтитры, подписи, обложку и текст поста под ролик</div></li>
+        <li><span>4</span><div>Готовые варианты приходят вам на утверждение — <b>публикацию вы контролируете сами</b></div></li>
+      </ul>
+      <div class="dark-note"><b>Честно про этот агент.</b> Это единственный из пяти, который на восемьдесят процентов закрывается коробочными сервисами монтажа. Кастомная сборка оправдана, если роликов много и нужен единый шаблон под ваш бренд. <b>Если поток небольшой — скажите, и мы уберём его из сметы, подсказав готовый сервис.</b> Нам важнее, чтобы вы не переплатили за то, что решается подпиской.</div>
+    </div>
+
+    <!-- 05 -->
+    <div class="agent">
+      <div class="head">
+        <h3><span class="num">05</span>Лид-менеджер по продажам</h3>
+        <div class="chips"><span class="chip green">Сложность низкая</span><span class="chip green">Быстрый эффект</span><span class="chip">Сдаём первым</span></div>
+      </div>
+      <p class="intro">Дом построен, объявление висит, идут заявки. Покупатель пишет сразу в пять объявлений и едет смотреть к тому, кто ответил первым. <b>Скорость ответа здесь решает больше, чем качество ответа</b> — а заявки приходят вечером и в выходные.</p>
+      <div class="sub">Как работает</div>
+      <ul class="hw">
+        <li><span>1</span><div>Заявка с Авито попадает в Битрикс24 штатным путём, там же заводится карточка сделки</div></li>
+        <li><span>2</span><div>Агент отвечает <b>в течение минуты, круглосуточно</b>, и знает конкретный объект: площадь, планировку, участок, коммуникации, что входит в отделку, условия по ипотеке</div></li>
+        <li><span>3</span><div>Квалифицирует по вашему скрипту разговором, а не анкетой: бюджет, наличные или ипотека, состав семьи, сроки переезда</div></li>
+        <li><span>4</span><div>Отправляет <b>презентацию по объекту</b>, где собраны ответы на типовые вопросы</div></li>
+        <li><span>5</span><div>Предлагает время, <b>назначает созвон и осмотр</b>, ставит встречу и напоминает о ней накануне</div></li>
+        <li><span>6</span><div>Двигает сделку по этапам воронки и заполняет поля карточки</div></li>
+      </ul>
+      <p class="after">Покупатель при этом продолжает переписываться в Авито и ничего не замечает. Всё общение идёт официальным каналом, аккаунту ничего не грозит.</p>
+      <div class="dark-note"><b>База клиентов, которая работает.</b> Каждый покупатель остаётся в Битриксе с профилем «что искал». Появился новый объект в портфеле — система сама подбирает, кому из прошлых показов он подходит. Тот, кому не подошёл первый дом, получает предложение по второму, и трафик не оплачивается дважды.</div>
+      <div class="dark-note" style="margin-top:14px"><b>Граница ответственности.</b> Агент ведёт переписку до назначенного показа. Показ, торг и сделку ведёт человек. Дом за пятнадцать миллионов ботом не продаётся, и мы этого не обещаем.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">06 · Границы</div>
+    <h2>Что мы<br>не обещаем</h2>
+    <p class="lead">Красную зону называем до подписания, а не на приёмке. Если кто-то обещает вам пункты из этого списка — это повод задать вопросы, а не радоваться.</p>
+    <div class="grid g2" style="margin-top:56px">
+      <div class="card no"><span class="chip red">✕ Не обещаем</span><h4>Массовую рассылку собственникам</h4><p>Первое сообщение незнакомому человеку отправляет только живой оператор. Автоматизация первого касания заканчивается баном — аккуратный путь описан в агенте 03.</p></div>
+      <div class="card no"><span class="chip red">✕ Не обещаем</span><h4>Робота под вашим рабочим аккаунтом</h4><p>Всё, что связано с риском, либо выносится за пределы рабочего аккаунта, либо не делается. Гарантий «Авито никогда не забанит» не даёт никто, включая нас.</p></div>
+      <div class="card no"><span class="chip red">✕ Не обещаем</span><h4>Сто процентов объявлений рынка</h4><p>Сплошной сбор технически невозможен. Реальное покрытие вашего региона называем по итогам дискавери цифрой, а не обещанием.</p></div>
+      <div class="card no"><span class="chip red">✕ Не обещаем</span><h4>Гарантированный процент сопоставления с ЕГРН</h4><p>Адреса в объявлениях приблизительные. Долю автоматических попаданий меряем на живых данных и тогда называем.</p></div>
+      <div class="card no"><span class="chip red">✕ Не обещаем</span><h4>Продажу дома агентом</h4><p>Агент доводит покупателя до показа и ведёт карточку. Показ, торг и сделка — человек.</p></div>
+      <div class="card no"><span class="chip red">✕ Не обещаем</span><h4>Замену оценщика</h4><p>Оценка земли по соседям — инструмент отсева, чтобы Артём смотрел пять объектов вместо тысячи. Финальную экономику считает он, как и сейчас.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">07 · План работ</div>
+    <h2>Сначала дискавери,<br>потом разработка</h2>
+    <p class="lead">Проект разбит на две неравные части. Сначала <b>две недели дискавери</b>: проверяем, на чём вообще эта система может стоять, и сколько это будет стоить вам ежемесячно. Только после этого — два месяца разработки. <b>Между ними стоит точка решения, где вы можете остановиться.</b></p>
+
+    <div class="phase" style="margin-top:48px">
+      <div class="eyebrow">Фаза 1 · Подготовка и проверка</div>
+      <h3>Дискавери</h3>
+      <p>Это не формальность и не презентация. За две недели мы <b>руками проверяем каждое внешнее звено, на котором держится система</b>, и приносим вам цифры вместо обещаний. Если цифры окажутся плохими — мы скажем это вслух, и вы не потратите деньги на разработку того, что не окупится.</p>
+    </div>
+
+    <div class="stage">
+      <div class="row"><div class="t"><span class="num">Этап 0</span>Инфраструктура и доступы</div><div class="d">3–5 дней</div></div>
+      <p>Разворачиваем минимальный контур на вашем сервере, подключаем Авито, Битрикс24, Google-таблицы, Telegram. Резервные копии, хранение кода. <b>Всё под вашими аккаунтами.</b> Этот контур сразу используется для замеров на дискавери, а потом становится основанием всей системы.</p>
+    </div>
+
+    <div class="stage">
+      <div class="row"><div class="t"><span class="num">Дискавери</span>Проверка данных и экономики</div><div class="d">2 недели · заканчивается решением</div></div>
+      <p><b>Поставщики данных.</b> Берём тестовые доступы у нескольких поставщиков лент объявлений, сравниваем их между собой на вашем регионе: сколько объектов реально приходит, какая доля пропусков, насколько заполнены площадь участка и координаты, как часто обновляется лента.<br><b>Оценка земли.</b> Проверяем на живой выборке, хватает ли плотности участков-соседей, чтобы цена сотки считалась устойчиво, и в каких локациях она поплывёт.<br><b>ЕГРН.</b> Тестируем сопоставление адресов из объявлений с реестром на выборке и получаем фактическую долю автоматических попаданий.<br><b>Авито и Битрикс24.</b> Проверяем, открыт ли на вашем тарифе доступ к ответам из внешней системы, и делаем аудит воронки и полей карточки.<br><b>Деньги.</b> Считаем ваши ежемесячные расходы на все внешние сервисы: лента, запросы в реестр, нейросеть, сервер. <b>С конкретными цифрами, а не «около».</b></p>
+    </div>
+
+    <div class="phase dashed">
+      <div class="eyebrow">Точка решения</div>
+      <h3>Идём дальше или нет</h3>
+      <p>По итогам дискавери вы получаете <b>отчёт с замерами, расчёт ежемесячных расходов и наше заключение по каждому агенту отдельно</b>: делать, делать в урезанном виде или не делать вовсе. Тогда же окончательно фиксируется смета и состав модулей.</p>
+      <div class="dark-note" style="margin-top:20px"><b>Что это значит для вас.</b> Вы можете остановиться здесь. Если данные по вашему региону окажутся слабыми или ежемесячные расходы не будут окупаться — вы заплатили только за дискавери и получили честный ответ, а не наполовину построенную систему. <b>Мы предпочитаем потерять проект на этом шаге, чем сдавать вам то, что не работает.</b></div>
+    </div>
+
+    <div class="phase">
+      <div class="eyebrow">Фаза 2 · Два месяца разработки</div>
+      <h3>Собираем агентов</h3>
+      <p>Запускается только после вашего «да». Модули сдаются по одному, каждый приносит пользу сам по себе. <b>Первым идёт самый простой</b> — чтобы команда привыкла работать с агентом на лёгкой задаче, а не на тяжёлой.</p>
+    </div>
+
+    <div class="stage"><div class="row"><div class="t"><span class="num">Нед. 1–2</span>Лид-менеджер в бою</div><div class="d">агент 05 · сдан</div></div><p>Приём заявок, ответы покупателям, квалификация по скрипту, презентации по объектам, запись на показы, карточки и воронка в Битриксе, база клиентов, уведомления команде. <b>Первый работающий агент у вас уже через две недели после старта разработки.</b></p></div>
+    <div class="stage"><div class="row"><div class="t"><span class="num">Нед. 3–4</span>Радар: сбор и оценка земли</div><div class="d">агент 01, часть 1</div></div><p>Подключаем ленту, выбранную по итогам дискавери. Настраиваем фильтры под ваш регион, склейку дублей между площадками, геопривязку и расчёт цены сотки по соседям. Ставим вашу формулу отбора.</p></div>
+    <div class="stage"><div class="row"><div class="t"><span class="num">Нед. 5–6</span>Радар: аналоги и конкуренты</div><div class="d">агент 01 часть 2 + агент 02</div></div><p>Чтение описаний и фотографий, стадия готовности, подбор готовых домов-аналогов со ссылками, ориентир цены продажи. Собираем таблицу объектов и утреннюю сводку. Тем же движком запускаем анализ конкурентов по авансированным объектам.</p></div>
+    <div class="stage"><div class="row"><div class="t"><span class="num">Нед. 7–8</span>Собственники, ЕГРН, глубокая настройка</div><div class="d">агент 03 + доводка всех модулей</div></div><p>Диалог в открытых переписках по вашему списку вопросов, заполнение полей и чек-листов в карточке Битрикс24, передача человеку на торге. Если берёте ЕГРН — подключается здесь. Параллельно докручиваем правила отбора и сценарии на реальном потоке.</p></div>
+    <div class="stage"><div class="row"><div class="t"><span class="num">Параллельно</span>Рилсы</div><div class="d">агент 04 · 1,5 недели</div></div><p>Не зависит от остальных модулей ни по данным, ни по стеку, поэтому идёт параллельно любому этапу и не удлиняет проект.</p></div>
+    <div class="stage"><div class="row"><div class="t"><span class="num">Финал</span>Приёмка и передача</div><div class="d">последняя неделя</div></div><p>Сдаём систему, обучаем команду работать с ней, передаём документацию и все доступы. Дальше месяц поддержки входит в стоимость.</p></div>
+
+    <div class="dark-note" style="margin-top:22px"><b>Сроки в сумме.</b> Дискавери — <b>2 недели</b> плюс 3–5 дней на инфраструктуру перед ним. Разработка полного набора — <b>около двух месяцев</b>. Итого от подписания до сдачи всей системы примерно <b>10–11 недель</b>, из которых первые две вы ничем не рискуете. Если берёте не все модули, фаза 2 сокращается пропорционально: только лид-менеджер — это две недели разработки вместо восьми.</div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">08 · Что остаётся у вас</div>
+    <h2>Своя система,<br>а не подписка</h2>
+    <p class="lead">Всё разворачивается на вашем сервере и под вашими аккаунтами. Мы не держим вас на крючке.</p>
+    <div class="grid g3" style="margin-top:56px">
+      <div class="card own"><div class="icon">🔒</div><h4>Сервер и код ваши</h4><p>Система живёт на вашем сервере, исходный код и все доступы тоже ваши. Захотите поменять исполнителя — ничего не сломается.</p></div>
+      <div class="card own"><div class="icon">🔐</div><h4>Данные не уходят наружу</h4><p>Переписка и контакты остаются на вашем сервере. Нейросеть понимает задачу и передаёт её программе, а с личными данными работает уже программа, локально.</p></div>
+      <div class="card own"><div class="icon">🎚️</div><h4>Формулу меняете сами</h4><p>Цена, площадь, радиус, целевая маржа, допустимый торг — вынесены в настройки. Поменять критерий отбора можно без разработчика.</p></div>
+      <div class="card own"><div class="icon">🧩</div><h4>Модули независимы</h4><p>Каждый работает сам по себе. Можно взять один, добавить второй позже, третий не брать вовсе. Никакой модуль не ломается без соседнего.</p></div>
+      <div class="card own"><div class="icon">📚</div><h4>Документация и обучение</h4><p>Команда получает разбор системы и инструкции. Людмила как ИИ-директор компании сможет развивать её дальше в рамках курса.</p></div>
+      <div class="card own"><div class="icon">🛠️</div><h4>Месяц поддержки</h4><p>После сдачи месяц сопровождения входит в стоимость: правки, донастройка, разбор ситуаций, которые вылезут на боевом потоке.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">09 · Кто делает</div>
+    <h2>Команда проекта</h2>
+    <p class="lead">Вы уже работаете со Стасом в рамках обучения. На этом проекте он ведёт внедрение, инженерную часть закрывает команда разработки.</p>
+    <div class="grid g3" style="margin-top:56px">
+      <div class="card team"><h4>Станислав Панков</h4><p><b>Ведёт проект.</b> Постановка задач, архитектура сценариев, обучение вашей команды. Тот же человек, что ведёт ваш курс.</p></div>
+      <div class="card team"><h4>Ефим Герасимов</h4><p><b>Руководитель инженеров.</b> Отвечает за поставку: архитектура решения, источники данных, интеграции с Битрикс24, сроки и приёмка модулей.</p></div>
+      <div class="card team"><h4>Команда разработки</h4><p><b>Реализация.</b> Радар и источники данных, агенты переписки, инфраструктура и надёжность контура, сопровождение после сдачи.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">10 · Сколько стоит</div>
+    <h2>Модулями,<br>а не одним куском</h2>
+    <p class="lead">Вы сами сказали, что слона едят по кускам. Поэтому смета разбита на модули: берёте любой набор, докупаете позже, отказываетесь от ненужного. <b>Первым платится только дискавери — и до его результатов вы ничем больше не связаны.</b> Всё, что вы соберёте сами из связок курса, в это КП не входит.</p>
+
+    <div class="price">
+      <div class="kicker">Смета по модулям</div>
+      <h3>Фаза 1 · Платится первой и отдельно</h3>
+      <div class="group" style="margin-top:22px">
+        <div class="mod"><div><div class="n"><span class="star">★</span> Модуль 0 · Инфраструктура и доступы</div><div class="desc">сервер, доступы, Авито, Битрикс24, Google-таблицы, Telegram, резервные копии, хранение кода</div></div><div class="p">45 000 ₽</div></div>
+        <div class="mod"><div><div class="n"><span class="star">★</span> Дискавери · 2 недели <span class="tag">точка решения</span></div><div class="desc">сравнение поставщиков данных на вашем регионе, замер покрытия и пропусков, проверка плотности участков для оценки земли, тест сопоставления адресов с ЕГРН, аудит тарифа Авито и воронки Битрикс24, расчёт ваших ежемесячных расходов, отчёт и заключение по каждому агенту</div></div><div class="p">40 000 ₽</div></div>
+        <div class="total"><div>Фаза 1 целиком</div><div class="p">85 000 ₽</div></div>
+      </div>
+
+      <div class="group">
+        <div class="kicker">Фаза 2 · Разработка · Запускается только после вашего решения</div>
+        <h3>Продажи · Самый быстрый эффект</h3>
+        <div class="mod" style="margin-top:14px"><div><div class="n">Модуль 1 · Лид-менеджер <span class="tag">агент 05</span></div><div class="desc">ответ за минуту, квалификация по скрипту, презентация объекта, запись на показ, воронка и поля в Битриксе, база клиентов, уведомления команде</div></div><div class="p">130 000 ₽</div></div>
+      </div>
+
+      <div class="group">
+        <h3>Поиск объектов · Ядро системы</h3>
+        <div class="mod" style="margin-top:14px"><div><div class="n">Модуль 2 · Радар, сбор и оценка земли <span class="tag">агент 01, часть 1</span></div><div class="desc">лента шести площадок, фильтры по региону, склейка дублей, цена сотки по соседям, отбор по вашей формуле</div></div><div class="p">165 000 ₽</div></div>
+        <div class="mod"><div><div class="n">Модуль 3 · Радар, аналоги и карточка объекта <span class="tag">агент 01, часть 2</span></div><div class="desc">чтение описаний и фотографий, стадия готовности, подбор готовых домов рядом со ссылками, таблица и утренняя сводка в Telegram</div></div><div class="p">95 000 ₽</div></div>
+        <div class="mod"><div><div class="n">Модуль 4 · Анализ конкурентов <span class="tag">агент 02</span></div><div class="desc">запуск по авансированному объекту, подбор похожих домов по критериям, срок экспозиции, таблица со ссылками</div></div><div class="p">45 000 ₽</div></div>
+      </div>
+
+      <div class="group">
+        <h3>Работа с собственниками</h3>
+        <div class="mod" style="margin-top:14px"><div><div class="n">Модуль 5 · Переписка с собственниками <span class="tag">агент 03</span></div><div class="desc">ваш список вопросов, диалог в открытых чатах, заполнение полей и чек-листов в карточке Битрикс24, передача человеку на торге</div></div><div class="p">90 000 ₽</div></div>
+        <div class="mod"><div><div class="n">Модуль 5★ · Проверка ЕГРН <span class="tag">опция</span></div><div class="desc">сопоставление адреса с реестром, статус регистрации строения, пометка объектов, требующих ручной проверки</div></div><div class="p">60 000 ₽</div></div>
+      </div>
+
+      <div class="group">
+        <h3>Контент</h3>
+        <div class="mod" style="margin-top:14px"><div><div class="n">Модуль 6 · Рилсы <span class="tag">агент 04</span></div><div class="desc">расшифровка, нарезка под вертикальный формат, субтитры, подписи, обложка, текст поста, шаблон под ваш бренд</div></div><div class="p">70 000 ₽</div></div>
+        <div class="total"><div>Фаза 2, все модули по отдельности</div><div class="p">655 000 ₽</div></div>
+      </div>
+
+      <div class="group">
+        <div class="kicker">Пакетами выгоднее · Цены фазы 2, без учёта дискавери</div>
+        <div class="packs">
+          <div class="pack"><h5>Старт</h5><p>Модуль 1. Только продажи: лид-менеджер на входящих заявках, а к радару возвращаемся позже</p><div class="v">130 000 ₽</div><div class="s">2 недели разработки</div></div>
+          <div class="pack hl"><h5>Поиск и продажи</h5><p>Модули 1 + 2 + 3 + 4. Радар, аналоги, конкуренты и лид-менеджер. <b>Рекомендуем этот набор</b></p><div class="v">390 000 ₽</div><div class="s">вместо 435 000 ₽ · 6 недель разработки</div></div>
+          <div class="pack"><h5>Всё целиком</h5><p>Все модули фазы 2, включая ЕГРН и рилсы. Пять агентов из вашего списка полностью</p><div class="v">565 000 ₽</div><div class="s">вместо 655 000 ₽ · 8 недель разработки</div></div>
+        </div>
+      </div>
+
+      <ul class="cond">
+        <li><b>Месяц поддержки после сдачи входит в стоимость любого пакета.</b></li>
+        <li><b>Модули докупаются позже по цене из сметы.</b> Взяли «Старт», через месяц захотели радар — доплачиваете разницу, ничего не переделываем.</li>
+        <li><b>Подписки и внешние сервисы — ваш расход:</b> сервер от 700 ₽ в месяц, лента объявлений 3 000 ₽ в месяц за всю Россию, тариф Авито с открытыми ответами из внешней системы, запросы в реестр по объёму, подписка на нейросеть. Битрикс24 у вас уже оплачен.</li>
+        <li><b>Фаза 1 оплачивается отдельно и до начала разработки.</b> После неё вы свободны: можете взять любой пакет, взять один модуль или не продолжать вовсе. Инфраструктура и отчёт в любом случае остаются у вас.</li>
+        <li><b>Состав фазы 2 фиксируется по итогам дискавери, а не сейчас.</b> Если замеры покажут, что какой-то модуль не окупится — мы сами предложим его убрать.</li>
+      </ul>
+
+      <div class="kicker" style="margin-top:40px">Как платите</div>
+      <div class="pay"><span><b>85 000 ₽</b> · фаза 1: инфраструктура и дискавери</span></div>
+      <div class="pay" style="margin-top:12px"><span><b>40%</b> · на старте фазы 2</span><span><b>30%</b> · когда агенты развёрнуты и работают</span><span><b>30%</b> · после глубокой настройки и приёмки</span></div>
+      <p class="pay-note">Проценты считаются от суммы выбранного пакета фазы 2. <b>Между фазой 1 и фазой 2 нет автоматического перехода</b> — вторая начинается только после того, как вы посмотрели отчёт и сказали «да».</p>
+
+      <a class="cta" href="#">Согласовать состав и стартовать →</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
